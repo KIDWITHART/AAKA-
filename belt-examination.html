@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belt Examinations & Syllabus - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="AAKA black belt dan grading syllabus, examination registration forms, examiner panel listings, and results updates.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container">
+      
+      <!-- Page Title -->
+      <div class="section-title-wrap">
+        <span class="section-tag">Grading Board</span>
+        <h1 class="section-title">Belt Examination & Grading</h1>
+        <p class="section-desc">Study the official Shotokan dan syllabus requirements, submit exam applications, and track grading results under AAKA.</p>
+      </div>
+
+      <!-- Syllabus & Forms Split -->
+      <div class="grid-2" style="gap:40px; margin-bottom:50px;">
+        
+        <!-- Grading Syllabus Requirements -->
+        <div class="glass-card">
+          <h2 style="font-size:20px; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+            <i class="la la-book-open" style="color:var(--color-secondary);"></i> Official Dan Syllabus Requirements
+          </h2>
+          <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Compiled in alignment with KIO/WKF standard technical guidelines.</p>
+          
+          <div style="display:flex; flex-direction:column; gap:16px; font-size:14px;">
+            <div>
+              <strong style="color:var(--color-primary);">1st Dan Black Belt (Shodan)</strong>
+              <ul style="list-style:disc; margin-left:20px; margin-top:6px; color:var(--color-text-muted); font-size:13px;">
+                <li>Kihon: Advanced block-punch-kick transitions.</li>
+                <li>Kata: Heian Shodan to Godan, Tekki Shodan, and Jion (selected by examiners).</li>
+                <li>Kumite: Jiyu Ippon Kumite (Semi-free sparring).</li>
+                <li>Minimum practice period: 1 year as Brown Belt.</li>
+              </ul>
+            </div>
+            
+            <div style="border-top:1px solid var(--color-glass-border); padding-top:12px;">
+              <strong style="color:var(--color-secondary);">2nd Dan Black Belt (Nidan)</strong>
+              <ul style="list-style:disc; margin-left:20px; margin-top:6px; color:var(--color-text-muted); font-size:13px;">
+                <li>Kihon: Hand-foot double action combinations.</li>
+                <li>Kata: Kanku Dai, Bassai Dai, Enpi.</li>
+                <li>Kumite: Jiyu Kumite (Free Sparring tournament format).</li>
+                <li>Minimum practice period: 2 years as 1st Dan Black Belt.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Application Form -->
+        <div class="glass-card">
+          <h2 style="font-size:20px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+            <i class="la la-file-signature" style="color:var(--color-primary);"></i> Apply for Grading Exam
+          </h2>
+          <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Submit your application code to reserve your tatami slot for the next grading test.</p>
+          
+          <form style="display:flex; flex-direction:column; gap:16px;" onsubmit="event.preventDefault(); alert('Success! Your grading application is registered under AAKA Technical Board.'); this.reset();">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="exam-id">Athlete Registration ID</label>
+              <input type="text" id="exam-id" class="form-control" placeholder="AAKA-ATH-001" required style="font-family:monospace;">
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="exam-target">Target Belt Grade</label>
+                <select id="exam-target" class="form-control">
+                  <option>Brown Belt</option>
+                  <option>Black Belt 1st Dan</option>
+                  <option>Black Belt 2nd Dan</option>
+                  <option>Black Belt 3rd Dan</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="exam-schedule">Select Exam Date</label>
+                <select id="exam-schedule" class="form-control">
+                  <option>Sept 05, 2026 - Guwahati</option>
+                  <option>July 20, 2026 - Jorhat Dojo</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:10px;">
+              Register for Grading Exam
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Upcoming Exams Schedule list -->
+      <div class="glass-card">
+        <h3 style="font-size:18px; margin-bottom:16px;"><i class="la la-calendar-days"></i> Official Exam Registry Schedules</h3>
+        <div class="table-wrapper">
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th>Exam Code</th>
+                <th>Belt Grade Target</th>
+                <th>Exam Date</th>
+                <th>Venue Location</th>
+                <th>Board Examiners Panel</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="font-family:monospace;">EX-2601</span></td>
+                <td><strong>Black Belt 1st - 3rd Dan</strong></td>
+                <td>2026-09-05</td>
+                <td>AAKA Headquarters, Guwahati</td>
+                <td>Sensei Biren Sarma (6th Dan), Sensei N. Deka (5th Dan)</td>
+                <td><span class="badge badge-success">Open for Registration</span></td>
+              </tr>
+              <tr>
+                <td><span style="font-family:monospace;">EX-2602</span></td>
+                <td><strong>District Brown & Purple Belt</strong></td>
+                <td>2026-07-20</td>
+                <td>Jorhat Dojo Center</td>
+                <td>Sensei Nabajyoti Deka (5th Dan)</td>
+                <td><span class="badge badge-success">Open for Registration</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

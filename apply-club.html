@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Dojo Affiliation - AAKA</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Line Awesome outline icons -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body class="page-membership">
+
+  <!-- Header -->
+  <header id="site-header" class="site-header"></header>
+
+  <!-- Page Wrapper -->
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    
+    <div class="container" style="max-width: 680px;">
+      
+      <!-- Section Title -->
+      <div class="section-title-wrap">
+        <span class="section-tag">Affiliation Portal</span>
+        <h2 class="section-title">Apply for Club Affiliation</h2>
+        <p class="section-desc">Register your Karate Dojo/Club under the All Assam Karate Association to receive certified athlete accreditations and participate in official tournaments.</p>
+      </div>
+
+      <!-- Application Form -->
+      <div class="glass-card">
+        <h3 style="font-size:18px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+          <i class="la la-hotel" style="color:var(--color-brand-cyan);"></i> Club Dojo Application Form
+        </h3>
+        
+        <form id="apply-club-form" style="display:flex; flex-direction:column; gap:18px;">
+          
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="club-name">Dojo / Club Name</label>
+            <input type="text" id="club-name" class="form-control" placeholder="e.g., Brahmaputra Shotokan Dojo" required>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="club-district">District Association Jurisdiction</label>
+              <select id="club-district" class="form-control" required>
+                <!-- Dynamically Populated -->
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="club-instructor">Chief Instructor / Sensei</label>
+              <input type="text" id="club-instructor" class="form-control" placeholder="e.g., Sensei Rajesh Gogoi (4th Dan)" required>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="club-email">Dojo Email Address</label>
+              <input type="email" id="club-email" class="form-control" placeholder="e.g., contact@brahmaputradojo.com" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="club-phone">Helpline Phone Number</label>
+              <input type="text" id="club-phone" class="form-control" placeholder="e.g., +91 98640 99887" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="club-address">Dojo Contact / Practice Hall Address</label>
+            <textarea id="club-address" class="form-control" placeholder="Write full physical address..." required></textarea>
+          </div>
+
+          <div style="margin-top:10px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; align-items:flex-start; gap:8px;">
+              <input type="checkbox" id="club-verify-check" required style="width:16px; height:16px; margin-top:2px; cursor:pointer;">
+              <label for="club-verify-check" style="font-size:12px; color:var(--color-text-muted); cursor:pointer; user-select:none;">
+                I declare that our dojo operates under official WKF technical guidelines, and all details submitted here are correct.
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">
+              <i class="la la-paper-plane"></i> Submit Affiliation Application (₹2,500 Fee)
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Dynamic district selector populator
+      const state = window.AAKA.StateManager;
+      const districts = state.getData('districts') || [];
+      const districtNames = [...new Set(districts.map(d => d.name))].sort();
+      const select = document.getElementById('club-district');
+      
+      if (select) {
+        select.innerHTML = ''; // Clear default mock options
+        districtNames.forEach(dist => {
+          const opt = document.createElement('option');
+          opt.value = dist;
+          opt.innerText = dist;
+          select.appendChild(opt);
+        });
+      }
+
+      // Form submission handler
+      document.getElementById('apply-club-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('club-name').value;
+        const district = document.getElementById('club-district').value;
+        const chiefInstructor = document.getElementById('club-instructor').value;
+        const email = document.getElementById('club-email').value;
+        const phone = document.getElementById('club-phone').value;
+        const contact = document.getElementById('club-address').value;
+
+        // Commits pending club to state database
+        state.addClub({
+          name,
+          district,
+          chiefInstructor,
+          email,
+          phone,
+          contact
+        });
+
+        // Record affiliation fee transaction
+        state.addTransaction({
+          payer: name,
+          type: 'Club Dojo Affiliation Request',
+          amount: 2500,
+          method: 'UPI'
+        });
+
+        alert(`Thank you!\nThe Affiliation Application for "${name}" has been submitted successfully.\n\nOur governing committee will review the Dojo details and issue the Affiliation License. Upon approval, your Dojo name will reflect in all federation rosters.`);
+        window.location.href = 'index.html';
+      });
+    });
+  </script>
+</body>
+</html>

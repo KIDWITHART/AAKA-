@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate & Support - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="Support karate athletes in Assam. Donate to the elite training fund or sponsor dojo training mats under AAKA.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container">
+      
+      <!-- Page Title -->
+      <div class="section-title-wrap">
+        <span class="section-tag">Empowerment</span>
+        <h1 class="section-title">Donate & Support Athletes</h1>
+        <p class="section-desc">Help AAKA secure advanced equipment mats, sponsor travel budgets for national selections trials, or fund training scholarships.</p>
+      </div>
+
+      <!-- Donate split grid -->
+      <div class="grid-2" style="gap:40px; margin-bottom:20px;">
+        
+        <!-- Explanations card -->
+        <div>
+          <h2 style="font-size:24px; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+            <i class="la la-hand-holding-heart" style="color:var(--color-primary);"></i> Sponsorship Funds
+          </h2>
+          <p style="color:var(--color-text-muted); font-size:14px; margin-bottom:20px;">
+            Your financial support goes directly towards funding athletes from economically weaker sections, helping them acquire WKF-approved karate Gis, guards, and travel tickets for international representation trials.
+          </p>
+          <div style="background:rgba(0,184,148,0.03); border:1px solid var(--color-primary); padding:20px; border-radius:var(--border-radius-md);">
+            <h4 style="color:var(--color-primary); font-size:14px; margin-bottom:6px;"><i class="la la-shield-halved"></i> Secure 80G Tax Exemption</h4>
+            <p style="font-size:12px; color:var(--color-text-muted); line-height:1.5;">
+              All donations made to the All Assam Karate Association are tax-exempt under Section 80G of the Income Tax Act. Official payment receipts are generated instantly and sent to your email.
+            </p>
+          </div>
+        </div>
+
+        <!-- Donation Form -->
+        <div class="glass-card">
+          <h3 style="font-size:18px; margin-bottom:15px;"><i class="la la-credit-card"></i> Make a Secure Contribution</h3>
+          <form id="donation-sim-form" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="don-name">Your Full Name</label>
+              <input type="text" id="don-name" class="form-control" placeholder="Ajit Baruah" required>
+            </div>
+            
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="don-amount">Donation Amount (₹)</label>
+                <input type="number" id="don-amount" class="form-control" placeholder="1000" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="don-type">Fund Assignment</label>
+                <select id="don-type" class="form-control">
+                  <option>General Development</option>
+                  <option>Athlete Travel Scholarship</option>
+                  <option>Dojo Equipment Mat Grant</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:10px; width:100%;">
+              Process Secure Donation
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.getElementById('donation-sim-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('don-name').value;
+      const amt = parseInt(document.getElementById('don-amount').value) || 0;
+      const fund = document.getElementById('don-type').value;
+
+      if (!name || amt <= 0) {
+        alert('Please specify a donor name and a positive donation amount.');
+        return;
+      }
+
+      // Add transaction to state
+      const state = window.AAKA.StateManager;
+      state.addTransaction({
+        payer: name,
+        type: 'Donation - ' + fund,
+        amount: amt,
+        method: 'UPI'
+      });
+
+      alert(`Thank you, ${name}! Your donation of ₹${amt} has been successfully processed for the "${fund}" fund.\nAn 80G tax exemption receipt has been sent to your registered details.`);
+      this.reset();
+    });
+  </script>
+</body>
+</html>

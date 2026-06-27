@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Management - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="Register your karate dojo club, manage active students rosters, and track affiliated coaching license validations under AAKA.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container">
+      
+      <!-- Page Title -->
+      <div class="section-title-wrap">
+        <span class="section-tag">Dojo Networking</span>
+        <h1 class="section-title">Club Management & Directory</h1>
+        <p class="section-desc">Register new clubs, inspect affiliated martial art academies, and manage coach alignments across districts.</p>
+      </div>
+
+      <!-- Jump Navigation -->
+      <div style="display:flex; gap:10px; justify-content:center; margin-bottom:40px;">
+        <a href="#directory" class="btn btn-sm btn-secondary"><i class="la la-address-book"></i> Club Directory</a>
+        <a href="#register" class="btn btn-sm btn-secondary"><i class="la la-house-chimney-medical"></i> Dojo Club Registration</a>
+      </div>
+
+      <!-- 1. CLUB DIRECTORY -->
+      <section id="directory" style="margin-bottom:60px; scroll-margin-top:100px;">
+        <h2 style="font-size:24px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+          <i class="la la-hotel" style="color:var(--color-primary);"></i> Registered Clubs & academies
+        </h2>
+        
+        <div class="table-wrapper">
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th>Club ID</th>
+                <th>Club Name</th>
+                <th>District Unit</th>
+                <th>Chief Instructor</th>
+                <th>Active Athletes</th>
+                <th>Instructor Email</th>
+                <th>Verification</th>
+              </tr>
+            </thead>
+            <tbody id="clubs-directory-tbody">
+              <!-- Dynamically Loaded -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. CLUB REGISTRATION -->
+      <section id="register" style="margin-bottom:20px; scroll-margin-top:100px;">
+        <div class="grid-2" style="gap:40px; align-items:center;">
+          <div>
+            <h2 style="font-size:24px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+              <i class="la la-file-invoice" style="color:var(--color-secondary);"></i> Dojo Registration Form
+            </h2>
+            <p style="color:var(--color-text-muted); font-size:14px; margin-bottom:20px;">
+              To align your club training facility under AAKA and participate in grading examinations, submit the dojo infrastructure and instructor credentials form.
+            </p>
+            <div style="background:rgba(253,203,110,0.03); border:1px dashed var(--color-secondary); padding:20px; border-radius:var(--border-radius-md);">
+              <h4 style="color:var(--color-secondary); font-size:14px; margin-bottom:6px;"><i class="la la-circle-info"></i> Affiliation Fee Requirements</h4>
+              <p style="font-size:12px; color:var(--color-text-muted); line-height:1.5;">
+                Annual club affiliation fee is <strong>₹2,500</strong>. This fee grants the dojo 3 coach card representations at state brackets and covers licensing verification audits.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <form id="club-registration-form" style="display:flex; flex-direction:column; gap:16px;" onsubmit="event.preventDefault(); alert('Success! Your club registration request is submitted for review.'); this.reset();">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="club-name">Club Dojo Name</label>
+                <input type="text" id="club-name" class="form-control" placeholder="Assam Shotokan Dojo" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="club-instructor">Chief Instructor</label>
+                <input type="text" id="club-instructor" class="form-control" placeholder="Sensei J. Gogoi (4th Dan)" required>
+              </div>
+              
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="club-district">District Unit</label>
+                  <select id="club-district" class="form-control">
+                    <option>Kamrup Metro</option>
+                    <option>Jorhat</option>
+                    <option>Dibrugarh</option>
+                    <option>Sonitpur</option>
+                    <option>Sivasagar</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="club-email">Contact Email</label>
+                  <input type="email" id="club-email" class="form-control" placeholder="dojo@gmail.com" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="club-address">Dojo Dojo Address</label>
+                <input type="text" id="club-address" class="form-control" placeholder="Court Road Complex, Tezpur" required>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top:10px;">
+                Submit Club Application
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const state = window.AAKA.StateManager;
+
+      // Dynamic district selector populator
+      const districts = state.getData('districts') || [];
+      const districtNames = [...new Set(districts.map(d => d.name))].sort();
+      const select = document.getElementById('club-district');
+      
+      if (select) {
+        select.innerHTML = ''; // Clear default mock options
+        districtNames.forEach(dist => {
+          const opt = document.createElement('option');
+          opt.value = dist;
+          opt.innerText = dist;
+          select.appendChild(opt);
+        });
+      }
+
+      const clubs = state.getData('clubs') || [];
+      const tbody = document.getElementById('clubs-directory-tbody');
+
+      if (tbody) {
+        tbody.innerHTML = clubs.map(c => {
+          const avg = state.getClubAverageRating ? state.getClubAverageRating(c.name) : 0;
+          const ratingText = avg > 0 ? `<br><span style="color:var(--color-brand-yellow); font-size:12px; font-weight:600;"><i class="la la-star"></i> ${avg} / 5.0</span>` : '<br><span style="color:var(--color-text-muted); font-size:11px;">No ratings yet</span>';
+          return `
+            <tr>
+              <td><span style="font-family:monospace;">${c.id}</span></td>
+              <td><strong>${c.name}</strong>${ratingText}</td>
+              <td>${c.district}</td>
+              <td>${c.chiefInstructor}</td>
+              <td>${c.athletesCount} Athletes</td>
+              <td>${c.email}</td>
+              <td><span class="badge badge-success">${c.status}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+    });
+  </script>
+</body>
+</html>

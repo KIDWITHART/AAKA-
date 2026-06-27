@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rate Your Dojo - AAKA</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Line Awesome outline icons -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+  <style>
+    .star-rating-widget {
+      display: flex;
+      gap: 8px;
+      font-size: 32px;
+      color: #4b5563;
+      margin: 12px 0 20px;
+    }
+    .star-rating-widget i {
+      cursor: pointer;
+      transition: color 0.15s, transform 0.15s;
+    }
+    .star-rating-widget i:hover {
+      transform: scale(1.2);
+    }
+    .star-rating-widget i.active {
+      color: var(--color-brand-yellow);
+      text-shadow: 0 0 10px rgba(253, 219, 0, 0.4);
+    }
+  </style>
+</head>
+<body class="page-membership">
+
+  <!-- Header -->
+  <header id="site-header" class="site-header"></header>
+
+  <!-- Page Wrapper -->
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    
+    <div class="container" style="max-width: 580px;">
+      
+      <!-- Section Title -->
+      <div class="section-title-wrap">
+        <span class="section-tag">Player Feedback</span>
+        <h2 class="section-title">Rate Your Dojo Club</h2>
+        <p class="section-desc">Share your experience to help the federation maintain high quality training standards and assist new students in finding the right dojo.</p>
+      </div>
+
+      <!-- Step 1: Athlete verification login -->
+      <div class="glass-card" id="card-rate-login">
+        <h3 style="font-size:18px; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+          <i class="la la-user-lock" style="color:var(--color-primary);"></i> Verify Athlete Profile
+        </h3>
+        <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">
+          To rate a club, please verify your credentials using your registered AAKA Athlete ID.
+        </p>
+        
+        <form id="rate-login-form" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="athlete-id-input">Athlete Registration ID</label>
+            <input type="text" id="athlete-id-input" class="form-control" placeholder="e.g., AAKA-ATH-001" required style="font-family:monospace; font-size:16px;">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i class="la la-key"></i> Verify & Proceed
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Dojo Rating Form -->
+      <div class="glass-card" id="card-rate-form" style="display:none;">
+        <h3 style="font-size:18px; margin-bottom:4px; display:flex; align-items:center; gap:8px;">
+          <i class="la la-star-half-alt" style="color:var(--color-brand-yellow);"></i> Dojo Review Panel
+        </h3>
+        <span id="rate-welcome-text" style="font-size:13px; color:var(--color-brand-cyan); font-weight:600; display:block; margin-bottom:20px;"></span>
+        
+        <form id="rate-submit-form" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Affiliated Club Dojo</label>
+            <input type="text" id="rate-club-display" class="form-control" readonly style="background:rgba(255,255,255,0.02); font-weight:700; color:#fff;">
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Dojo Quality Rating</label>
+            <div class="star-rating-widget" id="star-rating-widget">
+              <i class="la la-star active" data-star="1"></i>
+              <i class="la la-star" data-star="2"></i>
+              <i class="la la-star" data-star="3"></i>
+              <i class="la la-star" data-star="4"></i>
+              <i class="la la-star" data-star="5"></i>
+            </div>
+            <input type="hidden" id="rate-stars-value" value="1">
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="rate-comment">Training Feedback Remarks</label>
+            <textarea id="rate-comment" class="form-control" rows="4" placeholder="Share your experience with instruction quality, mats, facilities..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i class="la la-check"></i> Submit Dojo Review
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const state = window.AAKA.StateManager;
+      let authenticatedAthleteId = '';
+      let authenticatedClubName = '';
+
+      // 1. Step 1: Athlete Login Handler
+      document.getElementById('rate-login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const athId = document.getElementById('athlete-id-input').value.trim().toUpperCase();
+        
+        // Query Athlete profile
+        const athletes = state.getData('athletes') || [];
+        const athlete = athletes.find(a => a.id === athId);
+
+        if (!athlete) {
+          alert(`Invalid Profile ID! "${athId}" is not registered in the AAKA system.`);
+          return;
+        }
+
+        // Lock athlete data
+        authenticatedAthleteId = athlete.id;
+        authenticatedClubName = athlete.club;
+
+        // Render Step 2
+        document.getElementById('card-rate-login').style.display = 'none';
+        document.getElementById('card-rate-form').style.display = 'block';
+        document.getElementById('rate-welcome-text').innerText = `Welcome back, Sensei/Senpai ${athlete.name}!`;
+        document.getElementById('rate-club-display').value = athlete.club;
+      });
+
+      // 2. Interactive Star Rating selector
+      const stars = document.querySelectorAll('#star-rating-widget i');
+      stars.forEach(star => {
+        star.addEventListener('click', function() {
+          const val = parseInt(this.getAttribute('data-star'));
+          document.getElementById('rate-stars-value').value = val;
+
+          // Highlight star levels
+          stars.forEach(s => {
+            const sVal = parseInt(s.getAttribute('data-star'));
+            if (sVal <= val) {
+              s.classList.add('active');
+            } else {
+              s.classList.remove('active');
+            }
+          });
+        });
+      });
+
+      // 3. Step 2: Review submission
+      document.getElementById('rate-submit-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const starsVal = document.getElementById('rate-stars-value').value;
+        const comment = document.getElementById('rate-comment').value;
+
+        // Commit review
+        state.addClubReview(
+          authenticatedAthleteId,
+          authenticatedClubName,
+          starsVal,
+          comment
+        );
+
+        alert(`Thank you for rating "${authenticatedClubName}"!\nYour review has been successfully submitted and will reflect publicly in our verified club directories.`);
+        window.location.href = 'club-management.html';
+      });
+    });
+  </script>
+</body>
+</html>

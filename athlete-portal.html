@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athlete Portal - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="View your athlete profile, rankings, belt exam history, achievements, and download your official AAKA digital QR membership card.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container">
+      
+      <!-- Redirect if not authenticated -->
+      <div id="unauth-warning" class="glass-card text-center" style="display:none; padding:40px; max-width:500px; margin: 40px auto;">
+        <i class="la la-exclamation-triangle" style="font-size:48px; color:var(--color-warning); margin-bottom:15px;"></i>
+        <h3>Athlete Profile Not Loaded</h3>
+        <p style="font-size:14px; color:var(--color-text-muted); margin-top:8px; margin-bottom:20px;">Please log in with your AAKA Athlete credentials to view your profile dashboard.</p>
+        <a href="login.html" class="btn btn-primary">Go to Login</a>
+      </div>
+
+      <!-- Dashboard Layout -->
+      <div id="athlete-dashboard-layout" class="dashboard-grid" style="display:none;">
+        
+        <!-- Sidebar Profile info -->
+        <aside class="dashboard-sidebar">
+          <div class="sidebar-profile">
+            <div class="sidebar-avatar" id="profile-avatar">🥋</div>
+            <h3 id="profile-name">Athlete Name</h3>
+            <span id="profile-role">Registered Athlete</span>
+          </div>
+          <div class="sidebar-nav">
+            <a href="#stats" class="sidebar-link active"><i class="la la-chart-line"></i> Performance & Rank</a>
+            <a href="#belt" class="sidebar-link"><i class="la la-graduation-cap"></i> Belt History</a>
+            <a href="#card" class="sidebar-link"><i class="la la-address-card"></i> Virtual ID Card</a>
+          </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="dashboard-content">
+          
+          <!-- Section 1: Stats & Rankings -->
+          <div class="glass-card" id="stats-section">
+            <h2 style="font-size:20px; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+              <i class="la la-trophy" style="color:var(--color-secondary);"></i> Standing & Performance
+            </h2>
+            
+            <div class="stat-grid" style="margin-bottom:24px;">
+              <div class="stat-card" style="background:rgba(0,0,0,0.2);">
+                <div class="stat-info">
+                  <h4>State Ranking</h4>
+                  <p id="rank-standing">#1</p>
+                </div>
+                <div class="stat-icon secondary"><i class="la la-ranking-star"></i></div>
+              </div>
+              
+              <div class="stat-card" style="background:rgba(0,0,0,0.2);">
+                <div class="stat-info">
+                  <h4>Ranking Points</h4>
+                  <p id="rank-points">2450</p>
+                </div>
+                <div class="stat-icon primary"><i class="la la-shield-halved"></i></div>
+              </div>
+
+              <div class="stat-card" style="background:rgba(0,0,0,0.2);">
+                <div class="stat-info">
+                  <h4>Belt Status</h4>
+                  <p id="belt-grade" style="font-size:18px;">Black Belt</p>
+                </div>
+                <div class="stat-icon success"><i class="la la-award"></i></div>
+              </div>
+            </div>
+
+            <h3 style="font-size:16px; margin-bottom:12px;">Accredited Medal Achievements</h3>
+            <div class="table-wrapper">
+              <table class="table-custom">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Championship Event</th>
+                    <th>Division Category</th>
+                    <th>Result Position</th>
+                  </tr>
+                </thead>
+                <tbody id="achievements-tbody">
+                  <!-- Dynamically Rendered -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Section 2: Belt Grading Timeline -->
+          <div class="glass-card" id="belt-section">
+            <h2 style="font-size:20px; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+              <i class="la la-timeline" style="color:var(--color-primary);"></i> Belt Promotion Timeline
+            </h2>
+            <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Detailed log of grading exams cleared under official AAKA examiners.</p>
+            <div class="timeline" id="belt-timeline-box">
+              <!-- Timeline details loaded dynamically -->
+            </div>
+          </div>
+
+          <!-- Section 3: Virtual ID Card -->
+          <div class="glass-card text-center" id="card-section">
+            <h2 style="font-size:20px; margin-bottom:8px; display:flex; align-items:center; justify-content:center; gap:8px;">
+              <i class="la la-address-card" style="color:var(--color-accent);"></i> Digital QR Membership Card
+            </h2>
+            <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Show this card during registration weigh-in and accreditation checks.</p>
+            
+            <div class="membership-card-preview" id="virtual-card-box">
+              <!-- Interactive card rendering -->
+            </div>
+
+            <div style="margin-top:20px;">
+              <button id="download-virtual-card" class="btn btn-primary"><i class="la la-download"></i> Save PNG Image</button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const state = window.AAKA.StateManager;
+      const user = state.getCurrentUser();
+
+      if (!user || user.role !== 'Athlete') {
+        document.getElementById('unauth-warning').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('athlete-dashboard-layout').style.display = 'grid';
+
+      // Load Profile Data
+      document.getElementById('profile-name').innerText = user.name;
+      document.getElementById('rank-points').innerText = user.rankPoints;
+      document.getElementById('belt-grade').innerText = user.belt;
+
+      // Render Achievements
+      const achBody = document.getElementById('achievements-tbody');
+      if (user.achievements && user.achievements.length > 0) {
+        achBody.innerHTML = user.achievements.map(ach => `
+          <tr>
+            <td>${ach.year}</td>
+            <td><strong>${ach.event}</strong></td>
+            <td>${ach.title.split(' - ')[1] || ach.title}</td>
+            <td><span class="badge badge-gold">${ach.title.split(' ')[0]}</span></td>
+          </tr>
+        `).join('');
+      } else {
+        achBody.innerHTML = `<tr><td colspan="4" class="text-center">No medal listings recorded. Register for tournaments above.</td></tr>`;
+      }
+
+      // Render Belt Timeline
+      const timelineBox = document.getElementById('belt-timeline-box');
+      if (user.beltHistory) {
+        timelineBox.innerHTML = user.beltHistory.map((bh, index) => `
+          <div class="timeline-item">
+            <div class="timeline-marker ${index === user.beltHistory.length - 1 ? 'gold' : ''}"></div>
+            <div class="timeline-content">
+              <h4>${bh.belt} Passed</h4>
+              <p>Exam Date: ${bh.date} &bull; Verified Grade</p>
+            </div>
+          </div>
+        `).reverse().join('');
+      }
+
+      // Render Virtual Card
+      const cardBox = document.getElementById('virtual-card-box');
+      cardBox.innerHTML = `
+        <div class="virtual-card">
+          <div class="card-header">
+            <div class="card-logo">
+              <img src="AAKA LOGO.png" alt="AAKA Logo" style="width:20px; height:20px; object-fit:contain;">
+              <div class="card-logo-text">
+                <h3>AAKA</h3>
+                <span>Assam Karate</span>
+              </div>
+            </div>
+            <div class="card-chip"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-photo">🥋</div>
+            <div class="card-details">
+              <div class="card-name">${user.name}</div>
+              <div class="card-meta">Belt: <span>${user.belt}</span> &bull; Dist: <span>${user.district}</span></div>
+            </div>
+            
+            <!-- FUT Stats Matrix -->
+            <div class="card-fut-stats">
+              <div class="fut-stat-box">
+                <span class="fut-stat-val">${user.belt.includes('2nd') ? '2nd' : (user.belt.includes('3rd') ? '3rd' : '1st')}</span>
+                <span class="fut-stat-lbl">DAN</span>
+              </div>
+              <div class="fut-stat-box">
+                <span class="fut-stat-val">90</span>
+                <span class="fut-stat-lbl">KAT</span>
+              </div>
+              <div class="fut-stat-box">
+                <span class="fut-stat-val">88</span>
+                <span class="fut-stat-lbl">KUM</span>
+              </div>
+              <div class="fut-stat-box">
+                <span class="fut-stat-val">89</span>
+                <span class="fut-stat-lbl">SPD</span>
+              </div>
+              <div class="fut-stat-box">
+                <span class="fut-stat-val">91</span>
+                <span class="fut-stat-lbl">PWR</span>
+              </div>
+              <div class="fut-stat-box">
+                <span class="fut-stat-val">${user.rankPoints}</span>
+                <span class="fut-stat-lbl">PTS</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="card-id">${user.id}</div>
+            <div class="card-qr-box">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${user.id}" alt="QR">
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Download Button
+      document.getElementById('download-virtual-card').addEventListener('click', function() {
+        // Build downloadable Canvas card (uses similar drawing mechanism as membership page)
+        generateCanvasCardDownload(user);
+      });
+    });
+
+    function generateCanvasCardDownload(athlete) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 760;
+      canvas.height = 440;
+      const ctx = canvas.getContext('2d');
+
+      // Background (Pure White)
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 760, 440);
+
+      // Deep World Cup Navy Header Band
+      ctx.fillStyle = '#23207C';
+      ctx.fillRect(10, 10, 740, 100);
+
+      // FIFA Yellow Divider Stripe
+      ctx.fillStyle = '#FDDB00';
+      ctx.fillRect(10, 110, 740, 6);
+
+      // Border (Sleek Slate Gray)
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(10, 10, 740, 420);
+
+      // AAKA Watermark
+      ctx.font = '800 130px Outfit';
+      ctx.fillStyle = 'rgba(35, 32, 124, 0.015)';
+      ctx.fillText('AAKA', 340, 370);
+
+      // Logo Circle & Letter removed to load logo asynchronously
+
+      // Logo Text Title (White in Navy Header)
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 22px Outfit';
+      ctx.fillText('ALL ASSAM KARATE ASSOCIATION', 110, 58);
+      ctx.fillStyle = '#00B5ED';
+      ctx.font = '700 11px Inter';
+      ctx.fillText('OFFICIAL ATHLETE ID BADGE', 110, 78);
+
+      // Card Chip (FIFA Orange/Yellow Gradient)
+      const chipGrd = ctx.createLinearGradient(600, 40, 660, 88);
+      chipGrd.addColorStop(0, '#F08C01');
+      chipGrd.addColorStop(1, '#FDDB00');
+      ctx.fillStyle = chipGrd;
+      ctx.fillRect(600, 36, 60, 48);
+
+      // Avatar
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(40, 150, 128, 128);
+      ctx.font = '50px Inter';
+      ctx.textAlign = 'center';
+      ctx.fillText('🥋', 104, 230);
+
+      // Details Text (Navy/Gray)
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#23207C';
+      ctx.font = '800 32px Outfit';
+      ctx.fillText(athlete.name, 190, 185);
+
+      ctx.font = '700 16px Inter';
+      ctx.fillStyle = '#64748b';
+      ctx.fillText('Accreditation Type:', 190, 220);
+      ctx.fillText('Accredited Grade:', 190, 250);
+      ctx.fillText('District Unit:', 190, 280);
+
+      ctx.fillStyle = '#00B5ED';
+      ctx.font = '700 16px Inter';
+      ctx.fillText('Accredited Athlete', 360, 220);
+      ctx.fillText(athlete.belt, 360, 250);
+      ctx.fillText(athlete.district, 360, 280);
+
+      // Footer
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(40, 330);
+      ctx.lineTo(720, 330);
+      ctx.stroke();
+
+      ctx.fillStyle = '#23207C';
+      ctx.font = '700 24px monospace';
+      ctx.fillText(athlete.id, 40, 380);
+
+      // Draw Logo and QR Code on Canvas
+      const logoImg = new Image();
+      logoImg.crossOrigin = 'anonymous';
+      logoImg.onload = function() {
+        // Draw official AAKA Logo
+        ctx.drawImage(logoImg, 44, 36, 48, 48);
+
+        // Now load and draw the QR code
+        const qrImg = new Image();
+        qrImg.crossOrigin = 'anonymous';
+        qrImg.onload = function() {
+          ctx.drawImage(qrImg, 630, 335, 90, 90);
+          triggerDownload();
+        };
+        qrImg.onerror = function() {
+          ctx.fillStyle = '#000';
+          ctx.fillRect(630, 335, 90, 90);
+          triggerDownload();
+        };
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=${athlete.id}`;
+      };
+      logoImg.onerror = function() {
+        // Fallback: Draw circle 'A'
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(68, 60, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '800 24px Outfit';
+        ctx.fillStyle = '#23207C';
+        ctx.textAlign = 'center';
+        ctx.fillText('A', 68, 68);
+
+        // Now load and draw the QR code
+        const qrImg = new Image();
+        qrImg.crossOrigin = 'anonymous';
+        qrImg.onload = function() {
+          ctx.drawImage(qrImg, 630, 335, 90, 90);
+          triggerDownload();
+        };
+        qrImg.onerror = function() {
+          ctx.fillStyle = '#000';
+          ctx.fillRect(630, 335, 90, 90);
+          triggerDownload();
+        };
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=${athlete.id}`;
+      };
+      logoImg.src = 'AAKA LOGO.png';
+
+      function triggerDownload() {
+        const link = document.createElement('a');
+        link.download = `${athlete.name.replace(/\s+/g, '_')}_ID.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }
+    }
+  </script>
+</body>
+</html>

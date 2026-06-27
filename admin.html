@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="AAKA official federation administrative console. Manage memberships, publish circulars, adjust live tournament scores.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <!-- Page Indicator for JS routing -->
+  <div id="admin-page-indicator" style="display:none;"></div>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container">
+      
+      <!-- Admin Dashboard Layout -->
+      <div class="dashboard-grid">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+          <div class="sidebar-profile">
+            <div class="sidebar-avatar" style="border-color:var(--color-secondary);"><i class="la la-user-shield"></i></div>
+            <h3>Super Admin</h3>
+            <span style="color:var(--color-secondary);">Federation Controller</span>
+          </div>
+          <div class="sidebar-nav">
+            <div class="sidebar-link active" data-admin-tab="dashboard"><i class="la la-chart-pie"></i> System Overview</div>
+            <div class="sidebar-link" data-admin-tab="users"><i class="la la-users-gear"></i> Member Approvals</div>
+            <div class="sidebar-link" data-admin-tab="admissions"><i class="la la-user-graduate"></i> Dojo Admissions</div>
+            <div class="sidebar-link" data-admin-tab="tournaments"><i class="la la-gavel"></i> Live Bracket Scorepad</div>
+            <div class="sidebar-link" data-admin-tab="cms"><i class="la la-file-pen"></i> CMS Announcements</div>
+            <div class="sidebar-link" data-admin-tab="inbox"><i class="la la-envelope"></i> Inquiry Inbox</div>
+            <div class="sidebar-link" data-admin-tab="audit"><i class="la la-shield-halved"></i> Security & Logs</div>
+          </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="dashboard-content">
+          
+          <!-- SECTION 1: SYSTEM OVERVIEW -->
+          <section id="section-dashboard" class="admin-section" style="display:flex; flex-direction:column; gap:30px;">
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-info">
+                  <h4>Total Roster</h4>
+                  <p id="admin-stat-athletes">0 (0 Pending)</p>
+                </div>
+                <div class="stat-icon primary"><i class="la la-users"></i></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-info">
+                  <h4>Coaches Registry</h4>
+                  <p id="admin-stat-coaches">0</p>
+                </div>
+                <div class="stat-icon secondary"><i class="la la-chalkboard-user"></i></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-info">
+                  <h4>Referees Panel</h4>
+                  <p id="admin-stat-referees">0</p>
+                </div>
+                <div class="stat-icon success"><i class="la la-clipboard-user"></i></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-info">
+                  <h4>Revenue Book</h4>
+                  <p id="admin-stat-revenue">₹0</p>
+                </div>
+                <div class="stat-icon danger"><i class="la la-wallet"></i></div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <h3 style="font-size:18px; margin-bottom:16px;"><i class="la la-receipt"></i> Recent Affiliation Transactions</h3>
+              <div class="table-wrapper">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>Txn ID</th>
+                      <th>Payer Name</th>
+                      <th>Payment Description</th>
+                      <th>Amount</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-finance-tbody">
+                    <!-- Dynamically Rendered -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: MEMBER APPROVALS -->
+          <section id="section-users" class="admin-section" style="display:none; flex-direction:column; gap:30px;">
+            <div class="glass-card">
+              <h2 style="font-size:20px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <i class="la la-users-gear" style="color:var(--color-primary);"></i> Registration Approval Ledger
+              </h2>
+              <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Review pending athlete registration submissions. Approving generates a member certificate instantly.</p>
+              
+              <div class="table-wrapper">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>Athlete ID</th>
+                      <th>Name</th>
+                      <th>Gender</th>
+                      <th>District Unit</th>
+                      <th>Belt Rank</th>
+                      <th>Accreditation</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-tbody">
+                    <!-- Dynamically Rendered -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Club Dojo Affiliations approvals -->
+            <div class="glass-card">
+              <h2 style="font-size:20px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <i class="la la-hotel" style="color:var(--color-brand-cyan);"></i> Club Dojo Affiliation Approvals
+              </h2>
+              <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Review and approve pending Club Dojo affiliation requests. Approved clubs instantly populate on registration lists.</p>
+              
+              <div class="table-wrapper">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>Club ID</th>
+                      <th>Dojo Name</th>
+                      <th>Chief Instructor</th>
+                      <th>District Jurisdiction</th>
+                      <th>Email</th>
+                      <th>Address</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-clubs-tbody">
+                    <!-- Dynamically Rendered -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: TOURNAMENT BRACKET CONTROL -->
+          <section id="section-tournaments" class="admin-section" style="display:none; flex-direction:column; gap:30px;">
+            <div class="glass-card">
+              <h2 style="font-size:20px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <i class="la la-gavel" style="color:var(--color-secondary);"></i> Live Tournament Bracket Scorepad
+              </h2>
+              <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Manually override competitor scores for live tournament brackets. Advancing winners updates public draws instantly.</p>
+              
+              <div id="admin-tournament-scoring-box">
+                <!-- Match scoring console loaded dynamically -->
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: CMS ANNOUNCEMENTS -->
+          <section id="section-cms" class="admin-section" style="display:none; flex-direction:column; gap:30px;">
+            <div class="glass-card">
+              <h2 style="font-size:20px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <i class="la la-file-pen" style="color:var(--color-primary);"></i> Publish news & Circulars
+              </h2>
+              <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Publish notices, rules updates, or state championships updates globally across the site.</p>
+              
+              <form id="admin-cms-news-form" style="display:flex; flex-direction:column; gap:16px;">
+                <div style="display:grid; grid-template-columns: 2fr 1fr; gap:16px;">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="cms-title">Circular Headline</label>
+                    <input type="text" id="cms-title" class="form-control" placeholder="WKF Dan Grading Seminar July 2026" required>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="cms-category">Category Class</label>
+                    <select id="cms-category" class="form-control">
+                      <option>Announcements</option>
+                      <option>Circulars</option>
+                      <option>Notifications</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="cms-summary">Short Bullet Summary</label>
+                  <input type="text" id="cms-summary" class="form-control" placeholder="A brief one-line description of the announcement." required>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="cms-content">Full Bulletin Content</label>
+                  <textarea id="cms-content" class="form-control" placeholder="Write full announcement details here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="align-self:flex-start;">
+                  <i class="la la-paper-plane"></i> Publish Bulletin Announcement
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <!-- SECTION 5: INQUIRY INBOX -->
+          <section id="section-inbox" class="admin-section" style="display:none; flex-direction:column; gap:30px;">
+            <div class="glass-card">
+              <h2 style="font-size:20px; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+                <i class="la la-envelope" style="color:var(--color-primary);"></i> User Inquiry Inbox
+              </h2>
+              <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Review contact messages, Dan grading inquiries, and general feedback submitted via the public contact forms.</p>
+              
+              <div class="table-wrapper">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>Inquiry ID</th>
+                      <th>Sender Fullname</th>
+                      <th>Email Address</th>
+                      <th>Subject</th>
+                      <th>Message Content</th>
+                      <th>Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-inbox-tbody">
+                    <!-- Dynamically Rendered -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 5B: DOJO ADMISSIONS -->
+          <section id="section-admissions" class="admin-section" style="display:none; flex-direction:column; gap:30px;">
+            <div class="glass-card">
+              <h2 style="font-size:20px; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+                <i class="la la-user-graduate" style="color:var(--color-brand-cyan);"></i> Dojo Student Admissions Registry
+              </h2>
+              <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Review students applying to join affiliated and verified Karate Dojo clubs in Assam.</p>
+              
+              <div class="table-wrapper">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>Admission ID</th>
+                      <th>Student Name</th>
+                      <th>DOB</th>
+                      <th>Guardian</th>
+                      <th>Target Dojo</th>
+                      <th>District Unit</th>
+                      <th>Preferred Batch</th>
+                      <th>Phone / Email</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-admissions-tbody">
+                    <!-- Dynamically Rendered -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 6: SECURITY AUDIT LOGS -->
+          <section id="section-audit" class="admin-section" style="display:none; flex-direction:column; gap:30px;">
+            <div class="glass-card">
+              <h2 style="font-size:20px; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+                <i class="la la-shield-halved" style="color:var(--color-danger);"></i> Security Logs & Audit Trail
+              </h2>
+              
+              <div style="display:flex; flex-direction:column; gap:12px; font-size:13px; font-family:monospace; color:var(--color-text-muted);">
+                <div style="border-bottom:1px solid rgba(255,255,255,0.02); padding-bottom:6px;">
+                  <span style="color:var(--color-success);">[2026-06-26 19:22:15]</span> ADMIN_LOGIN: Successful login from IP 192.168.1.45 (Super Admin Session).
+                </div>
+                <div style="border-bottom:1px solid rgba(255,255,255,0.02); padding-bottom:6px;">
+                  <span style="color:var(--color-success);">[2026-06-26 19:18:40]</span> ATHLETE_REG: New application created for Rajesh Borah (ID: AAKA-ATH-001).
+                </div>
+                <div style="border-bottom:1px solid rgba(255,255,255,0.02); padding-bottom:6px;">
+                  <span style="color:var(--color-success);">[2026-06-26 18:05:12]</span> DB_BACKUP: In-memory state synchronized to localStorage block AAKA_FEDERATION_STATE.
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/admin.js"></script>
+</body>
+</html>

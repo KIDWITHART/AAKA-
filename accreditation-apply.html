@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accreditation Application - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="Apply for official AAKA Dan belt grading accreditation, coach licenses, referee credentials, or club affiliations.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container" style="max-width: 800px;">
+      
+      <!-- Page Title -->
+      <div class="section-title-wrap">
+        <span class="section-tag">Accreditation Board</span>
+        <h1 class="section-title">Apply for Official Accreditation</h1>
+        <p class="section-desc">Submit your credentials, style rankings, and recommendation certificates to obtain official AAKA federation validation.</p>
+      </div>
+
+      <!-- Application Steps Wrapper -->
+      <div class="glass-card" style="padding: 40px; margin-bottom: 40px;">
+        
+        <!-- Steps Progress Bar -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; position:relative;">
+          <div style="position:absolute; top:50%; left:0; width:100%; height:1px; background:var(--color-glass-border); z-index:1;"></div>
+          <div class="flex-center" style="width:30px; height:30px; border-radius:50%; background:var(--color-primary); color:#fff; font-size:12px; font-weight:600; z-index:2; position:relative;">1</div>
+          <div class="flex-center" style="width:30px; height:30px; border-radius:50%; background:var(--color-bg-dark); border:1px solid var(--color-glass-border); color:var(--color-text-muted); font-size:12px; font-weight:600; z-index:2; position:relative;" id="step-indicator-2">2</div>
+          <div class="flex-center" style="width:30px; height:30px; border-radius:50%; background:var(--color-bg-dark); border:1px solid var(--color-glass-border); color:var(--color-text-muted); font-size:12px; font-weight:600; z-index:2; position:relative;" id="step-indicator-3">3</div>
+        </div>
+
+        <form id="accreditation-multi-form" style="display:flex; flex-direction:column; gap:20px;">
+          
+          <!-- STEP 1: CATEGORY & GENERAL DETAILS -->
+          <div id="form-step-1" class="form-step-section">
+            <h3 style="font-size:18px; margin-bottom:16px;"><i class="la la-user-ninja" style="color:var(--color-primary); margin-right:8px;"></i> Step 1: Accreditation Category & Details</h3>
+            
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="acc-type">Accreditation Category</label>
+                <select id="acc-type" class="form-control" onchange="adjustFeeLabel()">
+                  <option value="Athlete">Athlete Dan Grade Accreditation (₹500)</option>
+                  <option value="Coach">Accredited State Coach License (₹1,000)</option>
+                  <option value="Referee">Accredited State Referee License (₹1,000)</option>
+                  <option value="Club">Affiliated Dojo Club Affiliation (₹2,500)</option>
+                  <option value="District">Affiliated District Association (₹5,000)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="acc-name">Full Name / Dojo Name</label>
+                <input type="text" id="acc-name" class="form-control" placeholder="Rajesh Borah" required>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="acc-email">Email Address</label>
+                <input type="email" id="acc-email" class="form-control" placeholder="rajesh@gmail.com" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="acc-phone">Phone Number</label>
+                <input type="text" id="acc-phone" class="form-control" placeholder="+91 98640 12345" required>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; margin-top:24px;">
+              <button type="button" class="btn btn-primary" onclick="goToStep(2)">Next Step <i class="la la-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 2: TECHNICAL CREDENTIALS -->
+          <div id="form-step-2" class="form-step-section" style="display:none;">
+            <h3 style="font-size:18px; margin-bottom:16px;"><i class="la la-award" style="color:var(--color-secondary); margin-right:8px;"></i> Step 2: Technical Credentials & Dojo Alignments</h3>
+            
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="acc-style">Karate Style Discipline</label>
+                <select id="acc-style" class="form-control">
+                  <option>Shotokan Karate-Do</option>
+                  <option>Shito-Ryu Karate-Do</option>
+                  <option>Goju-Ryu Karate-Do</option>
+                  <option>Wado-Ryu Karate-Do</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="acc-belt">Current Belt Grade / Dan Rank</label>
+                <select id="acc-belt" class="form-control">
+                  <option>Brown Belt (1st Kyu)</option>
+                  <option>Black Belt (1st Dan)</option>
+                  <option>Black Belt (2nd Dan)</option>
+                  <option>Black Belt (3rd Dan)</option>
+                  <option>Black Belt (4th Dan or Above)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="acc-district">District Unit Jurisdiction</label>
+                <select id="acc-district" class="form-control">
+                  <option>Kamrup Metro</option>
+                  <option>Jorhat</option>
+                  <option>Dibrugarh</option>
+                  <option>Sonitpur</option>
+                  <option>Sivasagar</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="acc-experience">Karate Practice Experience (Years)</label>
+                <input type="number" id="acc-experience" class="form-control" placeholder="e.g., 8" required min="1">
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:24px;">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(1)"><i class="la la-arrow-left"></i> Previous</button>
+              <button type="button" class="btn btn-primary" onclick="goToStep(3)">Next Step <i class="la la-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 3: DOCUMENT UPLOAD & PAYMENT -->
+          <div id="form-step-3" class="form-step-section" style="display:none;">
+            <h3 style="font-size:18px; margin-bottom:16px;"><i class="la la-shield-halved" style="color:var(--color-success); margin-right:8px;"></i> Step 3: Document Verification & Secure Payment</h3>
+            
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="form-group" style="margin-bottom:0; background:rgba(255,255,255,0.02); border:1px dashed var(--color-glass-border); padding:16px; border-radius:var(--border-radius-sm);">
+                <label class="form-label" style="margin-bottom:8px;"><i class="la la-file-pdf"></i> Upload Identity & Grade Verification Doc (PDF/JPG)</label>
+                <input type="file" style="display:none;" id="file-uploader" onchange="document.getElementById('file-upload-status').innerText='Selected: ' + this.files[0].name">
+                <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('file-uploader').click()"><i class="la la-upload"></i> Choose Document File</button>
+                <span id="file-upload-status" style="font-size:12px; color:var(--color-text-muted); margin-left:12px;">No document selected (simulated upload)</span>
+              </div>
+
+              <!-- Recommendation selection -->
+              <div style="font-size:13px; color:var(--color-text-muted); display:flex; align-items:center; gap:8px;">
+                <input type="checkbox" id="acc-verify-check" required style="width:16px; height:16px; cursor:pointer;">
+                <label for="acc-verify-check" style="cursor:pointer; user-select:none;">I declare that all technical dan grade and district alignments details are correct.</label>
+              </div>
+
+              <!-- Fee statement -->
+              <div style="border-top:1px solid var(--color-glass-border); padding-top:15px; margin-top:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:14px;">Total Affiliation & Registry Fee:</span>
+                  <strong style="font-size:20px; color:var(--color-primary);" id="acc-fee-text">₹500</strong>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:24px;">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(2)"><i class="la la-arrow-left"></i> Previous</button>
+              <button type="submit" class="btn btn-primary"><i class="la la-credit-card"></i> Pay Fee & Submit Application</button>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Dynamic district selector populator
+      const state = window.AAKA.StateManager;
+      const districts = state.getData('districts') || [];
+      const districtNames = [...new Set(districts.map(d => d.name))].sort();
+      const select = document.getElementById('acc-district');
+      
+      if (select) {
+        select.innerHTML = ''; // Clear default mock options
+        districtNames.forEach(dist => {
+          const opt = document.createElement('option');
+          opt.value = dist;
+          opt.innerText = dist;
+          select.appendChild(opt);
+        });
+      }
+    });
+
+    // Adjust fee statements dynamically based on dropdown values
+    function adjustFeeLabel() {
+      const type = document.getElementById('acc-type').value;
+      const feeText = document.getElementById('acc-fee-text');
+      
+      if (type === 'Athlete') feeText.innerText = '₹500';
+      else if (type === 'Coach' || type === 'Referee') feeText.innerText = '₹1,000';
+      else if (type === 'Club') feeText.innerText = '₹2,500';
+      else if (type === 'District') feeText.innerText = '₹5,000';
+    }
+
+    // Step navigator validation
+    function goToStep(stepNo) {
+      // Basic input validations
+      if (stepNo === 2) {
+        const name = document.getElementById('acc-name').value.trim();
+        const email = document.getElementById('acc-email').value.trim();
+        const phone = document.getElementById('acc-phone').value.trim();
+
+        if (!name || !email || !phone) {
+          alert('Please fill out all contact fields before proceeding.');
+          return;
+        }
+        
+        document.getElementById('form-step-1').style.display = 'none';
+        document.getElementById('form-step-2').style.display = 'block';
+        document.getElementById('form-step-3').style.display = 'none';
+        
+        document.getElementById('step-indicator-2').style.background = 'var(--color-primary)';
+        document.getElementById('step-indicator-2').style.color = '#fff';
+      } else if (stepNo === 3) {
+        const exp = document.getElementById('acc-experience').value;
+        if (!exp || exp <= 0) {
+          alert('Please enter a valid number of years experience.');
+          return;
+        }
+
+        document.getElementById('form-step-1').style.display = 'none';
+        document.getElementById('form-step-2').style.display = 'none';
+        document.getElementById('form-step-3').style.display = 'block';
+        
+        document.getElementById('step-indicator-3').style.background = 'var(--color-primary)';
+        document.getElementById('step-indicator-3').style.color = '#fff';
+      } else if (stepNo === 1) {
+        document.getElementById('form-step-1').style.display = 'block';
+        document.getElementById('form-step-2').style.display = 'none';
+        document.getElementById('form-step-3').style.display = 'none';
+
+        document.getElementById('step-indicator-2').style.background = 'var(--color-bg-dark)';
+        document.getElementById('step-indicator-2').style.color = 'var(--color-text-muted)';
+        document.getElementById('step-indicator-3').style.background = 'var(--color-bg-dark)';
+        document.getElementById('step-indicator-3').style.color = 'var(--color-text-muted)';
+      }
+    }
+
+    // Final application submission
+    document.getElementById('accreditation-multi-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const state = window.AAKA.StateManager;
+
+      const name = document.getElementById('acc-name').value;
+      const email = document.getElementById('acc-email').value;
+      const phone = document.getElementById('acc-phone').value;
+      const type = document.getElementById('acc-type').value;
+      const belt = document.getElementById('acc-belt').value;
+      const district = document.getElementById('acc-district').value;
+      const style = document.getElementById('acc-style').value;
+
+      // Fees allocation
+      let fee = 500;
+      if (type === 'Athlete') fee = 500;
+      else if (type === 'Coach' || type === 'Referee') fee = 1000;
+      else if (type === 'Club') fee = 2500;
+      else if (type === 'District') fee = 5000;
+
+      // Register Athlete in state as Pending
+      if (type === 'Athlete') {
+        state.addAthlete({
+          name, email, phone, dob: '2000-01-01', gender: 'Male', district, club: 'Guwahati Karate Academy', belt
+        });
+      } else {
+        // Record details in transaction ledger
+        state.addTransaction({
+          payer: name,
+          type: type + ' Affiliation request',
+          amount: fee,
+          method: 'UPI'
+        });
+      }
+
+      alert(`Congratulations, ${name}!\nYour ${type} Accreditation & Affiliation application has been submitted successfully.\n\nTransaction ID: TXN-${Math.floor(Math.random() * 900000 + 100000)}\nFee Paid: ₹${fee}\n\nOur Technical Board will review your uploaded documents and approve the accreditation within 3 business days.`);
+      
+      // Redirect
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Referee Portal - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="Access referee licensing assessments, tournament assignments logs, and clinic certification lists under AAKA.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container">
+      
+      <!-- Redirect if not authenticated -->
+      <div id="ref-unauth-warning" class="glass-card text-center" style="display:none; padding:40px; max-width:500px; margin: 40px auto;">
+        <i class="la la-exclamation-triangle" style="font-size:48px; color:var(--color-warning); margin-bottom:15px;"></i>
+        <h3>Referee Profile Not Loaded</h3>
+        <p style="font-size:14px; color:var(--color-text-muted); margin-top:8px; margin-bottom:20px;">Please log in with your AAKA Referee credentials to view your portal dashboard.</p>
+        <a href="login.html" class="btn btn-primary">Go to Login</a>
+      </div>
+
+      <!-- Dashboard Layout -->
+      <div id="ref-dashboard-layout" class="dashboard-grid" style="display:none;">
+        
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+          <div class="sidebar-profile">
+            <div class="sidebar-avatar" id="ref-avatar"><i class="la la-clipboard-user"></i></div>
+            <h3 id="ref-name">Ranjit Bhuyan</h3>
+            <span id="ref-role">Accredited Referee</span>
+          </div>
+          <div class="sidebar-nav">
+            <a href="#license" class="sidebar-link active"><i class="la la-id-badge"></i> License & Level</a>
+            <a href="#assignments" class="sidebar-link"><i class="la la-list-check"></i> Assignment History</a>
+            <a href="#directory" class="sidebar-link"><i class="la la-address-book"></i> Referee Directory</a>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+          
+          <!-- License -->
+          <div class="glass-card">
+            <h2 style="font-size:20px; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+              <i class="la la-id-badge" style="color:var(--color-primary);"></i> Officiating Credentials
+            </h2>
+            
+            <div class="stat-grid" style="margin-bottom:20px;">
+              <div class="stat-card" style="background:rgba(0,0,0,0.2);">
+                <div class="stat-info">
+                  <h4>License Class</h4>
+                  <p id="ref-license-level" style="font-size:18px;">WKF Referee A</p>
+                </div>
+                <div class="stat-icon primary"><i class="la la-gavel"></i></div>
+              </div>
+              <div class="stat-card" style="background:rgba(0,0,0,0.2);">
+                <div class="stat-info">
+                  <h4>Renewal Deadline</h4>
+                  <p id="ref-license-expiry" style="font-size:18px;">2027-12-31</p>
+                </div>
+                <div class="stat-icon danger"><i class="la la-calendar-days"></i></div>
+              </div>
+              <div class="stat-card" style="background:rgba(0,0,0,0.2);">
+                <div class="stat-info">
+                  <h4>Assessment</h4>
+                  <p style="font-size:18px; color:var(--color-success);">GRADE A</p>
+                </div>
+                <div class="stat-icon success"><i class="la la-clipboard-check"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Assignment History -->
+          <div class="glass-card" id="assignments-section">
+            <h3 style="font-size:18px; margin-bottom:16px;">Tournament Officiating Log</h3>
+            <div id="ref-assignments-list" style="display:flex; flex-direction:column; gap:12px;">
+              <!-- Dynamically Loaded -->
+            </div>
+          </div>
+
+          <!-- Referee Directory -->
+          <div class="glass-card" id="directory-section">
+            <h3 style="font-size:18px; margin-bottom:16px;">Federation Certified Referees</h3>
+            <div class="table-wrapper">
+              <table class="table-custom">
+                <thead>
+                  <tr>
+                    <th>License ID</th>
+                    <th>Referee Name</th>
+                    <th>District Unit</th>
+                    <th>License Class</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ref-directory-tbody">
+                  <!-- Dynamically Loaded -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const state = window.AAKA.StateManager;
+      const user = state.getCurrentUser();
+
+      if (!user || user.role !== 'Referee') {
+        document.getElementById('ref-unauth-warning').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('ref-dashboard-layout').style.display = 'grid';
+
+      // Load Profile
+      document.getElementById('ref-name').innerText = user.name;
+      document.getElementById('ref-license-level').innerText = user.license;
+      document.getElementById('ref-license-expiry').innerText = user.renewDate;
+
+      // Load Officiating Assignments
+      const listContainer = document.getElementById('ref-assignments-list');
+      if (user.assignments && user.assignments.length > 0) {
+        listContainer.innerHTML = user.assignments.map(a => `
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--color-glass-border); padding-bottom:8px; font-size:13px;">
+            <span><i class="la la-bullseye" style="margin-right:8px; color:var(--color-primary);"></i> ${a}</span>
+            <span class="badge badge-success">Concluded</span>
+          </div>
+        `).join('');
+      } else {
+        listContainer.innerHTML = `<div style="font-size:13px; color:var(--color-text-dim);">No past tournament assignments logged.</div>`;
+      }
+
+      // Load Referee Directory
+      const referees = state.getData('referees') || [];
+      const tbody = document.getElementById('ref-directory-tbody');
+      tbody.innerHTML = referees.map(r => `
+        <tr>
+          <td><span style="font-family:monospace;">${r.id}</span></td>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.district}</td>
+          <td>${r.license}</td>
+          <td><span class="badge badge-success">${r.status}</span></td>
+        </tr>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

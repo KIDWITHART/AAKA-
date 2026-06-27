@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dojo Admission Application - AAKA</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Line Awesome outline icons -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body class="page-membership">
+
+  <!-- Header -->
+  <header id="site-header" class="site-header"></header>
+
+  <!-- Page Wrapper -->
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    
+    <div class="container" style="max-width: 680px;">
+      
+      <!-- Section Title -->
+      <div class="section-title-wrap">
+        <span class="section-tag">Dojo Enrollment</span>
+        <h2 class="section-title">Get Admission into a Dojo</h2>
+        <p class="section-desc">Apply online to join any AAKA-affiliated and verified Karate Club Dojo in Assam. Our instructors will contact you for a demo class.</p>
+      </div>
+
+      <!-- Admission Form -->
+      <div class="glass-card">
+        <h3 style="font-size:18px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+          <i class="la la-user-graduate" style="color:var(--color-brand-cyan);"></i> Student Admission Form
+        </h3>
+        
+        <form id="dojo-admission-form" style="display:flex; flex-direction:column; gap:18px;">
+          
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="adm-name">Student Full Name</label>
+              <input type="text" id="adm-name" class="form-control" placeholder="e.g., Priyam Goswami" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0; display:flex; flex-direction:column;">
+              <label class="form-label">Date of Birth</label>
+              <div class="custom-datepicker" id="custom-dob-picker">
+                <!-- Day Column -->
+                <div class="picker-col">
+                  <button type="button" class="picker-arrow" onclick="adjustPicker('day', 1)"><i class="la la-angle-up"></i></button>
+                  <span class="picker-value" id="picker-day">09</span>
+                  <button type="button" class="picker-arrow" onclick="adjustPicker('day', -1)"><i class="la la-angle-down"></i></button>
+                </div>
+                <span class="picker-separator">.</span>
+                <!-- Month Column -->
+                <div class="picker-col">
+                  <button type="button" class="picker-arrow" onclick="adjustPicker('month', 1)"><i class="la la-angle-up"></i></button>
+                  <span class="picker-value" id="picker-month">Feb</span>
+                  <button type="button" class="picker-arrow" onclick="adjustPicker('month', -1)"><i class="la la-angle-down"></i></button>
+                </div>
+                <span class="picker-separator">.</span>
+                <!-- Year Column -->
+                <div class="picker-col year">
+                  <button type="button" class="picker-arrow" onclick="adjustPicker('year', 1)"><i class="la la-angle-up"></i></button>
+                  <span class="picker-value" id="picker-year">2010</span>
+                  <button type="button" class="picker-arrow" onclick="adjustPicker('year', -1)"><i class="la la-angle-down"></i></button>
+                </div>
+              </div>
+              <input type="hidden" id="adm-dob" value="2010-02-09">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="adm-guardian">Guardian / Parent Name (If Minor)</label>
+              <input type="text" id="adm-guardian" class="form-control" placeholder="e.g., Mr. Sarat Goswami">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="adm-gender">Gender</label>
+              <select id="adm-gender" class="form-control" required>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="adm-phone">Contact Phone Number</label>
+              <input type="text" id="adm-phone" class="form-control" placeholder="e.g., +91 94350 12345" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="adm-email">Contact Email Address</label>
+              <input type="email" id="adm-email" class="form-control" placeholder="e.g., priyam@gmail.com" required>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="adm-district">District Jurisdiction Unit</label>
+              <select id="adm-district" class="form-control" required>
+                <!-- Dynamically Populated -->
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="adm-club">Target Affiliated Dojo Club</label>
+              <select id="adm-club" class="form-control" required>
+                <!-- Dynamically Populated -->
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="adm-batch">Preferred Training Batch</label>
+              <select id="adm-batch" class="form-control" required>
+                <option>Morning Batch (6:00 AM - 8:00 AM)</option>
+                <option>Evening Batch (5:00 PM - 7:00 PM)</option>
+                <option>Weekend Batch (Sat & Sun)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="adm-experience">Prior Karate Experience (Months)</label>
+              <input type="number" id="adm-experience" class="form-control" placeholder="Enter 0 if beginner" required min="0">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="adm-remarks">Medical History / Special Requests (Optional)</label>
+            <textarea id="adm-remarks" class="form-control" placeholder="Write any medical conditions, requests, etc..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+            <i class="la la-user-plus"></i> Submit Admission Application
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const state = window.AAKA.StateManager;
+
+      // 1. Dynamic district selector populator
+      const districts = state.getData('districts') || [];
+      const districtNames = [...new Set(districts.map(d => d.name))].sort();
+      const distSelect = document.getElementById('adm-district');
+      if (distSelect) {
+        distSelect.innerHTML = '';
+        districtNames.forEach(dist => {
+          const opt = document.createElement('option');
+          opt.value = dist;
+          opt.innerText = dist;
+          distSelect.appendChild(opt);
+        });
+      }
+
+      // 2. Dynamic verified clubs selector populator
+      const clubs = state.getData('clubs') || [];
+      const verifiedClubs = clubs.filter(c => c.status === 'Verified').sort((a,b) => a.name.localeCompare(b.name));
+      const clubSelect = document.getElementById('adm-club');
+      if (clubSelect) {
+        clubSelect.innerHTML = '';
+        verifiedClubs.forEach(club => {
+          const opt = document.createElement('option');
+          opt.value = club.name;
+          opt.innerText = club.name;
+          clubSelect.appendChild(opt);
+        });
+      }
+
+      // 3. Custom Date Picker Controller
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      let currentPickerDate = new Date(2010, 1, 9); // default Jan 1, 2010 for students
+
+      window.adjustPicker = function(unit, delta) {
+        if (unit === 'day') {
+          currentPickerDate.setDate(currentPickerDate.getDate() + delta);
+        } else if (unit === 'month') {
+          currentPickerDate.setMonth(currentPickerDate.getMonth() + delta);
+        } else if (unit === 'year') {
+          currentPickerDate.setFullYear(currentPickerDate.getFullYear() + delta);
+        }
+
+        updatePickerUI();
+      };
+
+      function updatePickerUI() {
+        const dayVal = String(currentPickerDate.getDate()).padStart(2, '0');
+        const monthVal = months[currentPickerDate.getMonth()];
+        const yearVal = currentPickerDate.getFullYear();
+
+        const pDay = document.getElementById('picker-day');
+        const pMonth = document.getElementById('picker-month');
+        const pYear = document.getElementById('picker-year');
+
+        if (pDay) pDay.innerText = dayVal;
+        if (pMonth) pMonth.innerText = monthVal;
+        if (pYear) pYear.innerText = yearVal;
+
+        const hiddenInput = document.getElementById('adm-dob');
+        if (hiddenInput) {
+          const yyyy = yearVal;
+          const mm = String(currentPickerDate.getMonth() + 1).padStart(2, '0');
+          const dd = dayVal;
+          hiddenInput.value = `${yyyy}-${mm}-${dd}`;
+        }
+      }
+
+      updatePickerUI();
+
+      // 4. Form Submission
+      document.getElementById('dojo-admission-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('adm-name').value;
+        const dob = document.getElementById('adm-dob').value;
+        const guardian = document.getElementById('adm-guardian').value;
+        const gender = document.getElementById('adm-gender').value;
+        const phone = document.getElementById('adm-phone').value;
+        const email = document.getElementById('adm-email').value;
+        const district = document.getElementById('adm-district').value;
+        const club = document.getElementById('adm-club').value;
+        const batch = document.getElementById('adm-batch').value;
+        const experience = document.getElementById('adm-experience').value;
+        const remarks = document.getElementById('adm-remarks').value;
+
+        // Adds pending admission to database state
+        state.addAdmission({
+          name,
+          dob,
+          guardian,
+          gender,
+          phone,
+          email,
+          district,
+          club,
+          batch,
+          experience,
+          remarks
+        });
+
+        alert(`Congratulations, ${name}!\nYour Admission Application to "${club}" has been submitted successfully.\n\nThe Dojo administrator will contact you shortly on ${phone} to schedule your registration and demo training batch.`);
+        window.location.href = 'index.html';
+      });
+    });
+  </script>
+</body>
+</html>

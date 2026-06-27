@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coach Portal - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="Manage your coaching license, track training programs, verify dan rankings, and view technical seminar assignments.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container">
+      
+      <!-- Redirect if not authenticated -->
+      <div id="coach-unauth-warning" class="glass-card text-center" style="display:none; padding:40px; max-width:500px; margin: 40px auto;">
+        <i class="la la-exclamation-triangle" style="font-size:48px; color:var(--color-warning); margin-bottom:15px;"></i>
+        <h3>Coach Profile Not Loaded</h3>
+        <p style="font-size:14px; color:var(--color-text-muted); margin-top:8px; margin-bottom:20px;">Please log in with your AAKA Coach credentials to view your portal.</p>
+        <a href="login.html" class="btn btn-primary">Go to Login</a>
+      </div>
+
+      <!-- Dashboard Layout -->
+      <div id="coach-dashboard-layout" class="dashboard-grid" style="display:none;">
+        
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+          <div class="sidebar-profile">
+            <div class="sidebar-avatar" id="coach-avatar"><i class="la la-chalkboard-user"></i></div>
+            <h3 id="coach-name">Sensei Biren Sarma</h3>
+            <span id="coach-role">Accredited Coach</span>
+          </div>
+          <div class="sidebar-nav">
+            <a href="#license" class="sidebar-link active"><i class="la la-address-card"></i> License Status</a>
+            <a href="#seminars" class="sidebar-link"><i class="la la-graduation-cap"></i> Syllabus & Seminars</a>
+            <a href="#directory" class="sidebar-link"><i class="la la-address-book"></i> Coach Directory</a>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+          
+          <!-- License details -->
+          <div class="glass-card">
+            <h2 style="font-size:20px; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+              <i class="la la-address-card" style="color:var(--color-primary);"></i> Accreditation License Status
+            </h2>
+            
+            <div class="stat-grid" style="margin-bottom:20px;">
+              <div class="stat-card" style="background:rgba(0,0,0,0.2);">
+                <div class="stat-info">
+                  <h4>License Level</h4>
+                  <p id="coach-license-level" style="font-size:18px;">WKF Coach A</p>
+                </div>
+                <div class="stat-icon primary"><i class="la la-certificate"></i></div>
+              </div>
+              <div class="stat-card" style="background:rgba(0,0,0,0.2);">
+                <div class="stat-info">
+                  <h4>Expiry Date</h4>
+                  <p id="coach-license-expiry" style="font-size:18px;">2027-12-31</p>
+                </div>
+                <div class="stat-icon danger"><i class="la la-calendar-xmark"></i></div>
+              </div>
+              <div class="stat-card" style="background:rgba(0,0,0,0.2);">
+                <div class="stat-info">
+                  <h4>Affiliation Status</h4>
+                  <p style="font-size:18px; color:var(--color-success);">ACTIVE</p>
+                </div>
+                <div class="stat-icon success"><i class="la la-circle-check"></i></div>
+              </div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:var(--border-radius-sm); border:1px solid var(--color-glass-border);">
+              <h4 style="font-size:14px; margin-bottom:6px;"><i class="la la-clipboard"></i> Active Seminar Assignments</h4>
+              <p id="coach-assignments" style="font-size:13px; color:var(--color-text-muted);">State Camp Chief Coach 2026</p>
+            </div>
+          </div>
+
+          <!-- Syllabus & Seminars -->
+          <div class="glass-card">
+            <h3 style="font-size:18px; margin-bottom:12px;">Coaching Syllabus & Rules Updates</h3>
+            <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:20px;">Coaches must attend at least one national/state technical seminar every 2 years to maintain certification validity.</p>
+            <div style="display:flex; flex-direction:column; gap:12px; font-size:13px;">
+              <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--color-glass-border); padding-bottom:8px;">
+                <span>WKF Kata Rules Update Seminar - Jorhat</span>
+                <span class="badge badge-gold">July 18, 2026</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--color-glass-border); padding-bottom:8px;">
+                <span>Tatami Sparring Tactical Workshop - Guwahati</span>
+                <span class="badge badge-info">August 05, 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coach Directory -->
+          <div class="glass-card" id="directory-section">
+            <h3 style="font-size:18px; margin-bottom:16px;">Assam State Coach Directory</h3>
+            <div class="table-wrapper">
+              <table class="table-custom">
+                <thead>
+                  <tr>
+                    <th>License ID</th>
+                    <th>Coach Name</th>
+                    <th>District Unit</th>
+                    <th>Accredited Level</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="coach-directory-tbody">
+                  <!-- Dynamically Loaded -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const state = window.AAKA.StateManager;
+      const user = state.getCurrentUser();
+
+      if (!user || user.role !== 'Coach') {
+        document.getElementById('coach-unauth-warning').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('coach-dashboard-layout').style.display = 'grid';
+
+      // Load Profile
+      document.getElementById('coach-name').innerText = user.name;
+      document.getElementById('coach-license-level').innerText = user.license;
+      document.getElementById('coach-license-expiry').innerText = user.renewDate;
+      document.getElementById('coach-assignments').innerText = user.assignments || 'No current active assignments.';
+
+      // Load Directory
+      const coaches = state.getData('coaches') || [];
+      const tbody = document.getElementById('coach-directory-tbody');
+      tbody.innerHTML = coaches.map(c => `
+        <tr>
+          <td><span style="font-family:monospace;">${c.id}</span></td>
+          <td><strong>${c.name}</strong></td>
+          <td>${c.district}</td>
+          <td>${c.license}</td>
+          <td><span class="badge badge-success">${c.status}</span></td>
+        </tr>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

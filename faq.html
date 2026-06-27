@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions (FAQ) - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="Find answers to questions about AAKA membership registration, license renewals, belt Dan examinations, and credentials verification.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container" style="max-width:850px;">
+      
+      <!-- Page Title -->
+      <div class="section-title-wrap">
+        <span class="section-tag">Help Desk</span>
+        <h1 class="section-title">Frequently Asked Questions</h1>
+        <p class="section-desc">Search and resolve inquiries regarding registration timelines, dan grading qualifications, and licensing renewals.</p>
+      </div>
+
+      <!-- FAQ Accordions Container -->
+      <div style="display:flex; flex-direction:column;">
+        
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <h3>How do I register as a new Athlete member of AAKA?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-content">
+            <p>You can register online by opening the <a href="membership.html#register" style="color:var(--color-primary); font-weight:600;">Membership Page</a>, filling out your profile details (e.g. name, date of birth, gender, affiliated club, and current belt grade), and paying the annual registration fee of ₹500. Athlete memberships are approved instantly, and you can download your QR ID card immediately.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <h3>What are the benefits of holding an official AAKA License ID?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-content">
+            <p>AAKA is the sole government-recognized body of Karate sports in Assam. Holding our official License ID is mandatory to compete in district and state selections trials, enter national championships under Karate India Organisation (KIO), receive technical belt promotions, and verify medal credentials for government employment points.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <h3>How do I verify the authenticity of a Dan Belt Certificate?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-content">
+            <p>You can search and validate credentials online by opening the <a href="verification-center.html" style="color:var(--color-primary); font-weight:600;">Verification Center</a>, typing the Certificate ID (e.g., AAKA-CERT-101), and clicking Search. A verified credentials card with a gold federation seal and digital signatures of President Diganta Kalita, MLA will load automatically.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <h3>What is the minimum practice period required to apply for a Shodan (1st Dan Black Belt)?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-content">
+            <p>According to the technical commission rules, an athlete must practice continuously for at least 1 year as a verified Brown Belt under a recognized affiliated AAKA club instructor before applying for the Shodan (1st Dan Black Belt) grading exam.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    function toggleFaq(header) {
+      const item = header.parentNode;
+      item.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

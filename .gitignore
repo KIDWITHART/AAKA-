@@ -1,0 +1,43 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+.pnp/
+.pnp.js
+
+# Testing
+/coverage
+/.nyc_output
+
+# Production build outputs
+/build
+/dist
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local logs and temp files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+.npm/
+.eslintcache
+
+# Local server config or temporary state files
+.http-server-state
+.agents/
+tmp/
+temp/

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Portal - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="Official membership registration and renewal for athletes, coaches, and referees in Assam. Download your virtual QR ID card instantly.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <!-- Page Indicator for JS routing -->
+  <div id="membership-page-indicator" style="display:none;"></div>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container">
+      
+      <!-- Page Title -->
+      <div class="section-title-wrap">
+        <span class="section-tag">Affiliation</span>
+        <h1 class="section-title">Membership & Affiliation</h1>
+        <p class="section-desc">Join the AAKA family. Register online as an Athlete, Coach, Referee, Club, or District Unit to receive official accreditation and license cards.</p>
+      </div>
+
+      <!-- 1. BENEFITS & TYPES -->
+      <section id="benefits" style="margin-bottom:60px;">
+        <div class="grid-3">
+          <div class="glass-card" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="font-size:32px; color:var(--color-primary);"><i class="la la-user-ninja"></i></div>
+            <h3 style="font-size:18px;">Athlete Membership</h3>
+            <p style="font-size:13px; color:var(--color-text-muted);">For karate student practitioners of all levels. Required to compete in official state and district championships, participate in grading examinations, and hold rank standings.</p>
+            <div style="font-weight:700; color:#fff; font-size:14px; margin-top:auto;">Fee: ₹500 / year</div>
+          </div>
+
+          <div class="glass-card" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="font-size:32px; color:var(--color-secondary);"><i class="la la-chalkboard-user"></i></div>
+            <h3 style="font-size:18px;">Coach Accreditation</h3>
+            <p style="font-size:13px; color:var(--color-text-muted);">For dojo instructors and coaches. Grants certification cards allowing floor coach access during state tournaments, attendance at WKF syllabus training, and directory listing.</p>
+            <div style="font-weight:700; color:#fff; font-size:14px; margin-top:auto;">Fee: ₹1,000 / year</div>
+          </div>
+
+          <div class="glass-card" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="font-size:32px; color:var(--color-accent);"><i class="la la-clipboard-user"></i></div>
+            <h3 style="font-size:18px;">Referee Licensing</h3>
+            <p style="font-size:13px; color:var(--color-text-muted);">For state referees, judges, and corner controllers. Grants licenses to officiate state championships, join assessment clinics, and receive assignment stipends.</p>
+            <div style="font-weight:700; color:#fff; font-size:14px; margin-top:auto;">Fee: ₹1,000 / year</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. REGISTRATION & RENEWAL DUAL PANELS -->
+      <section style="margin-bottom:60px;">
+        <div class="grid-2" style="gap:40px;">
+          
+          <!-- Registration Section -->
+          <div class="glass-card" id="register" style="scroll-margin-top:100px;">
+            <h2 style="font-size:24px; margin-bottom:12px; display:flex; align-items:center; gap:10px;">
+              <i class="la la-user-plus" style="color:var(--color-primary);"></i> Online Registration
+            </h2>
+            <p style="font-size:14px; color:var(--color-text-muted); margin-bottom:24px;">Submit your credentials to create a new profile. Athlete profiles are updated instantly; other licenses are verified manually. Dojo owners can <a href="apply-club.html" style="color:var(--color-brand-cyan); font-weight:700; text-decoration:underline;">apply for Club Affiliation here</a>.</p>
+            
+            <form id="membership-reg-form" style="display:flex; flex-direction:column; gap:16px;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-name">Full Name</label>
+                  <input type="text" id="reg-name" class="form-control" placeholder="Rajesh Borah" required>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-email">Email Address</label>
+                  <input type="email" id="reg-email" class="form-control" placeholder="rajesh@gmail.com" required>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-phone">Phone Number</label>
+                  <input type="text" id="reg-phone" class="form-control" placeholder="+91 98640 12345" required>
+                </div>
+                <div class="form-group" style="margin-bottom:0; display:flex; flex-direction:column;">
+                  <label class="form-label" for="reg-dob">Date of Birth</label>
+                  <div class="custom-datepicker" id="custom-dob-picker">
+                    <!-- Day Column -->
+                    <div class="picker-col">
+                      <button type="button" class="picker-arrow" onclick="adjustPicker('day', 1)"><i class="la la-angle-up"></i></button>
+                      <span class="picker-value" id="picker-day">09</span>
+                      <button type="button" class="picker-arrow" onclick="adjustPicker('day', -1)"><i class="la la-angle-down"></i></button>
+                    </div>
+                    <span class="picker-separator">.</span>
+                    <!-- Month Column -->
+                    <div class="picker-col">
+                      <button type="button" class="picker-arrow" onclick="adjustPicker('month', 1)"><i class="la la-angle-up"></i></button>
+                      <span class="picker-value" id="picker-month">Feb</span>
+                      <button type="button" class="picker-arrow" onclick="adjustPicker('month', -1)"><i class="la la-angle-down"></i></button>
+                    </div>
+                    <span class="picker-separator">.</span>
+                    <!-- Year Column -->
+                    <div class="picker-col year">
+                      <button type="button" class="picker-arrow" onclick="adjustPicker('year', 1)"><i class="la la-angle-up"></i></button>
+                      <span class="picker-value" id="picker-year">2019</span>
+                      <button type="button" class="picker-arrow" onclick="adjustPicker('year', -1)"><i class="la la-angle-down"></i></button>
+                    </div>
+                  </div>
+                  <!-- Hidden input to submit the actual formatted date value -->
+                  <input type="hidden" id="reg-dob" value="2019-02-09">
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-gender">Gender</label>
+                  <select id="reg-gender" class="form-control">
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-type">Registration Type</label>
+                  <select id="reg-type" class="form-control">
+                    <option>Athlete</option>
+                    <option>Coach</option>
+                    <option>Referee</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-district">District Association</label>
+                  <select id="reg-district" class="form-control">
+                    <option>Kamrup Metro</option>
+                    <option>Jorhat</option>
+                    <option>Dibrugarh</option>
+                    <option>Sonitpur</option>
+                    <option>Sivasagar</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="reg-club">Affiliated Club Dojo</label>
+                  <select id="reg-club" class="form-control">
+                    <option>Guwahati Karate Academy</option>
+                    <option>Jorhat Martial Arts Club</option>
+                    <option>Dibrugarh Karate Sangha</option>
+                    <option>Tezpur Karate Club</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="reg-belt">Current Belt Rank</label>
+                <select id="reg-belt" class="form-control">
+                  <option>White Belt</option>
+                  <option>Yellow Belt</option>
+                  <option>Green Belt</option>
+                  <option>Blue Belt</option>
+                  <option>Brown Belt</option>
+                  <option>Black Belt 1st Dan</option>
+                  <option>Black Belt 2nd Dan</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top:10px; width:100%;">
+                <i class="la la-credit-card"></i> Pay Affiliation Fee & Register
+              </button>
+            </form>
+          </div>
+
+          <!-- Renewal Section -->
+          <div style="display:flex; flex-direction:column; gap:30px;">
+            <div class="glass-card" id="renew" style="scroll-margin-top:100px;">
+              <h2 style="font-size:24px; margin-bottom:12px; display:flex; align-items:center; gap:10px;">
+                <i class="la la-arrows-rotate" style="color:var(--color-secondary);"></i> Membership Renewal
+              </h2>
+              <p style="font-size:14px; color:var(--color-text-muted); margin-bottom:20px;">Renew your active license card status to remain listed in rank standings and keep competition options open.</p>
+              
+              <form id="membership-renew-form" style="display:flex; flex-direction:column; gap:16px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="renew-id">Registration ID / License ID</label>
+                  <input type="text" id="renew-id" class="form-control" placeholder="AAKA-ATH-001" required>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="renew-years">Renewal Duration</label>
+                  <select id="renew-years" class="form-control">
+                    <option value="1">1 Year (₹500)</option>
+                    <option value="2">2 Years (₹1,000)</option>
+                    <option value="5">5 Years (₹2,500)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width:100%;">
+                  Process License Extension
+                </button>
+              </form>
+            </div>
+
+            <!-- Verification Redirect panel -->
+            <div class="glass-card" style="display:flex; align-items:center; gap:20px; border-color:var(--color-accent); background:rgba(0, 206, 201, 0.02);">
+              <div style="font-size:40px; color:var(--color-accent);"><i class="la la-shield-halved"></i></div>
+              <div>
+                <h3 style="font-size:18px; margin-bottom:4px;">Membership Verification</h3>
+                <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:8px;">Check the validity and certification status of any AAKA member registration ID instantly.</p>
+                <a href="verification-center.html" class="btn btn-sm btn-secondary" style="border-color:var(--color-accent); color:var(--color-accent);">Verify Status Now</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/membership.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Dynamic district selector populator
+      const state = window.AAKA.StateManager;
+      const districts = state.getData('districts') || [];
+      const districtNames = [...new Set(districts.map(d => d.name))].sort();
+      const select = document.getElementById('reg-district');
+      
+      if (select) {
+        select.innerHTML = ''; // Clear default mock options
+        districtNames.forEach(dist => {
+          const opt = document.createElement('option');
+          opt.value = dist;
+          opt.innerText = dist;
+          select.appendChild(opt);
+        });
+      }
+
+      // Dynamic club selector populator (only show Verified clubs!)
+      const clubs = state.getData('clubs') || [];
+      const verifiedClubs = clubs.filter(c => c.status === 'Verified').sort((a,b) => a.name.localeCompare(b.name));
+      const clubSelect = document.getElementById('reg-club');
+      
+      if (clubSelect) {
+        clubSelect.innerHTML = ''; // Clear default mock options
+        verifiedClubs.forEach(club => {
+          const opt = document.createElement('option');
+          opt.value = club.name;
+          opt.innerText = club.name;
+          clubSelect.appendChild(opt);
+        });
+      }
+
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      let currentPickerDate = new Date(1998, 0, 1); // default DOB Jan 1, 1998
+
+      window.adjustPicker = function(unit, delta) {
+        if (unit === 'day') {
+          currentPickerDate.setDate(currentPickerDate.getDate() + delta);
+        } else if (unit === 'month') {
+          currentPickerDate.setMonth(currentPickerDate.getMonth() + delta);
+        } else if (unit === 'year') {
+          currentPickerDate.setFullYear(currentPickerDate.getFullYear() + delta);
+        }
+
+        updatePickerUI();
+      };
+
+      function updatePickerUI() {
+        const dayVal = String(currentPickerDate.getDate()).padStart(2, '0');
+        const monthVal = months[currentPickerDate.getMonth()];
+        const yearVal = currentPickerDate.getFullYear();
+
+        const pDay = document.getElementById('picker-day');
+        const pMonth = document.getElementById('picker-month');
+        const pYear = document.getElementById('picker-year');
+
+        if (pDay) pDay.innerText = dayVal;
+        if (pMonth) pMonth.innerText = monthVal;
+        if (pYear) pYear.innerText = yearVal;
+
+        // Update hidden input format: YYYY-MM-DD
+        const yyyy = yearVal;
+        const mm = String(currentPickerDate.getMonth() + 1).padStart(2, '0');
+        const dd = dayVal;
+        const hiddenInput = document.getElementById('reg-dob');
+        if (hiddenInput) {
+          hiddenInput.value = `${yyyy}-${mm}-${dd}`;
+        }
+      }
+
+      // Initialize UI values
+      updatePickerUI();
+    });
+  </script>
+</body>
+</html>

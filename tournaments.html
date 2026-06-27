@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tournaments & Brackets - All Assam Karate Association (AAKA)</title>
+  <meta name="description" content="Track live scores, match draws, and brackets for the Assam State Karate Championships. View past medal winners and upcoming fixtures.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <!-- Page Indicator for JS routing -->
+  <div id="tournaments-page-indicator" style="display:none;"></div>
+
+  <main class="page-wrapper">
+    <div class="bg-glow-top"></div>
+    <div class="container">
+      
+      <!-- Page Title -->
+      <div class="section-title-wrap">
+        <span class="section-tag">Arena Live</span>
+        <h1 class="section-title">Championship Tournaments</h1>
+        <p class="section-desc">Follow active matches, view seed distributions, print competition draws, and track state championship results in real-time.</p>
+      </div>
+
+      <!-- Jump Tabs -->
+      <div style="display:flex; gap:10px; justify-content:center; margin-bottom:40px;">
+        <a href="#live" class="btn btn-sm btn-secondary"><i class="la la-tower-broadcast"></i> Live Arena Scoreboard</a>
+        <a href="#upcoming" class="btn btn-sm btn-secondary"><i class="la la-calendar-days"></i> Upcoming Matches</a>
+        <a href="#past" class="btn btn-sm btn-secondary"><i class="la la-circle-check"></i> Past Championships</a>
+      </div>
+
+      <!-- 1. LIVE TOURNAMENT SECTION -->
+      <section id="live" style="margin-bottom:60px; scroll-margin-top:100px;">
+        <div id="live-tournament-container">
+          <!-- Loaded Dynamically via tournaments.js -->
+        </div>
+      </section>
+
+      <!-- 2. UPCOMING TOURNAMENTS SECTION -->
+      <section id="upcoming" style="margin-bottom:60px; scroll-margin-top:100px;">
+        <h2 style="font-size:24px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+          <i class="la la-calendar-days" style="color:var(--color-primary);"></i> Upcoming Championships
+        </h2>
+        <div id="upcoming-tournaments-list">
+          <!-- Loaded Dynamically via tournaments.js -->
+        </div>
+      </section>
+
+      <!-- 3. PAST TOURNAMENTS RESULTS -->
+      <section id="past" style="margin-bottom:20px; scroll-margin-top:100px;">
+        <h2 style="font-size:24px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+          <i class="la la-circle-check" style="color:var(--color-secondary);"></i> Concluded Championships
+        </h2>
+        <div id="past-tournaments-list">
+          <!-- Loaded Dynamically via tournaments.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/tournaments.js"></script>
+</body>
+</html>

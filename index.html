@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Assam Karate Association (AAKA) - Official Federation Portal</title>
+  <meta name="description" content="Official website of All Assam Karate Association (AAKA). Register as an athlete, verify belt grades, track tournament brackets, and get latest WKF updates.">
+  
+  <!-- FontAwesome & Style -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Injected Header Navigation -->
+  <header id="site-header" class="site-header"></header>
+
+  <!-- Page Indicator for JS routing -->
+  <div id="home-page-indicator" style="display:none;"></div>
+
+  <main class="page-wrapper" style="padding-top: 0;">
+    <!-- Top Gradient Glow -->
+    <div class="bg-glow-top"></div>
+
+    <!-- 1. HERO BANNER -->
+    <section style="position:relative; width:100%; height:80vh; min-height:550px; background: linear-gradient(180deg, rgba(9, 10, 15, 0.4) 0%, rgba(9, 10, 15, 0.95) 100%), url('https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat; display:flex; align-items:center; z-index: 2; border-bottom:1px solid var(--color-glass-border);">
+      <div class="container" style="display:flex; flex-direction:column; gap:20px; max-width:800px;">
+        <span class="badge badge-gold" style="width:fit-content; font-size:12px; padding:6px 12px;"><i class="la la-medal" style="margin-right:6px;"></i> Official National Sports Federation Body</span>
+        <h1 style="font-size: 54px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em;">Elevate Your Spirit. Honor The Dojo.</h1>
+        <p style="font-size:18px; color:var(--color-text-muted); max-width:650px;">The All Assam Karate Association (AAKA) is dedicated to organizing official tournaments, belt certification standards, and licensing clinics for state-level martial artists.</p>
+        <div style="display:flex; gap:16px; margin-top:10px; flex-wrap:wrap;">
+          <a href="membership.html#register" class="btn btn-lg btn-primary"><i class="la la-user-plus"></i> Join AAKA Today</a>
+          <a href="tournaments.html" class="btn btn-lg btn-secondary"><i class="la la-circle-play"></i> Watch Live Tournament</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS UPDATES TICKER MARQUEE -->
+    <div class="news-ticker-wrap">
+      <div class="news-ticker-label">
+        <i class="la la-bullhorn"></i> News Updates
+      </div>
+      <div class="news-ticker-content" id="homepage-news-ticker">
+        <div class="news-ticker-track">
+          <span style="color:var(--color-text-muted);">Loading latest circulars and announcements...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. QUICK STATISTICS PANEL -->
+    <section style="padding: 60px 0; position:relative; z-index: 5;">
+      <div class="container">
+        <div class="stat-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-info">
+              <h4>Active Athletes</h4>
+              <p id="stat-athletes">0</p>
+            </div>
+            <div class="stat-icon primary"><i class="la la-users"></i></div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-info">
+              <h4>Licensed Coaches</h4>
+              <p id="stat-coaches">0</p>
+            </div>
+            <div class="stat-icon secondary"><i class="la la-chalkboard-user"></i></div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-info">
+              <h4>Licensed Referees</h4>
+              <p id="stat-referees">0</p>
+            </div>
+            <div class="stat-icon success"><i class="la la-clipboard-user"></i></div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-info">
+              <h4>Affiliated Clubs</h4>
+              <p id="stat-clubs">0</p>
+            </div>
+            <div class="stat-icon danger"><i class="la la-house-chimney"></i></div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-info">
+              <h4>District Units</h4>
+              <p id="stat-districts">0</p>
+            </div>
+            <div class="stat-icon primary"><i class="la la-map-location-dot"></i></div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-info">
+              <h4>Black Belt Holders</h4>
+              <p id="stat-blackbelts">0</p>
+            </div>
+            <div class="stat-icon secondary"><i class="la la-graduation-cap"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DYNAMIC NEWS & UPCOMING EVENTS -->
+    <section style="padding: 40px 0; position:relative; z-index: 5;">
+      <div class="container">
+        <div class="grid-2">
+          
+          <!-- News Bulletin Column -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+              <h2 style="font-size:24px; display:flex; align-items:center; gap:10px;">
+                <i class="la la-newspaper" style="color:var(--color-primary);"></i> Latest News & Notices
+              </h2>
+              <a href="news-media.html" style="font-size:13px; color:var(--color-primary); font-weight:600;">View All Circulars <i class="la la-arrow-right"></i></a>
+            </div>
+            <div id="home-news-container" style="display:flex; flex-direction:column; gap:20px;">
+              <!-- Loaded Dynamically via home.js -->
+            </div>
+          </div>
+
+          <!-- Events Calendar Column -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+              <h2 style="font-size:24px; display:flex; align-items:center; gap:10px;">
+                <i class="la la-calendar-check" style="color:var(--color-secondary);"></i> Calendar of Events
+              </h2>
+              <a href="events.html" style="font-size:13px; color:var(--color-secondary); font-weight:600;">Full Calendar <i class="la la-arrow-right"></i></a>
+            </div>
+            <div class="glass-card" style="padding: 30px;">
+              <div id="home-events-container" style="display:flex; flex-direction:column;">
+                <!-- Loaded Dynamically via home.js -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QUICK PORTAL REGISTRATION & SPONSORS -->
+    <section style="padding: 60px 0; position:relative; z-index: 5;">
+      <div class="container">
+        <div class="grid-2" style="align-items:center; gap:50px;">
+          
+          <!-- Registration Card -->
+          <div class="glass-card" style="padding:40px;">
+            <span class="section-tag">Fast Application</span>
+            <h2 style="margin-bottom:12px; font-size:28px;">Quick Membership</h2>
+            <p style="font-size:14px; color:var(--color-text-muted); margin-bottom:24px;">Enter your details below to kickstart your official AAKA registration request instantly.</p>
+            
+            <form id="quick-reg-form" style="display:flex; flex-direction:column; gap:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="quick-name">FullName</label>
+                <input type="text" id="quick-name" class="form-control" placeholder="Rajesh Borah" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="quick-email">Email Address</label>
+                <input type="email" id="quick-email" class="form-control" placeholder="rajesh@gmail.com" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="quick-type">Register As</label>
+                <select id="quick-type" class="form-control">
+                  <option>Athlete</option>
+                  <option>Coach</option>
+                  <option>Referee</option>
+                  <option>Club</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:10px;">Proceed to Verification</button>
+            </form>
+          </div>
+
+          <!-- Featured Champions & Partners -->
+          <div>
+            <span class="section-tag">Championship Showcase</span>
+            <h2 style="font-size:28px; margin-bottom:16px;">Featured Champions</h2>
+            <p style="font-size:15px; color:var(--color-text-muted); margin-bottom:30px;">Saluting athletes representing Assam in national formats, achieving medal positions in Senior Kata and Kumite classifications.</p>
+            
+            <!-- Champions mini grid -->
+            <div style="display:flex; gap:20px;">
+              <div class="glass-card text-center" style="flex:1; padding:20px;">
+                <div style="font-size:40px; margin-bottom:10px;">🥇</div>
+                <h4 style="font-size:16px;">Rajesh Borah</h4>
+                <span style="font-size:11px; color:var(--color-primary); font-weight:600; text-transform:uppercase;">Gold - Kumite 67kg</span>
+              </div>
+              <div class="glass-card text-center" style="flex:1; padding:20px;">
+                <div style="font-size:40px; margin-bottom:10px;">🥇</div>
+                <h4 style="font-size:16px;">Ankita Baruah</h4>
+                <span style="font-size:11px; color:var(--color-secondary); font-weight:600; text-transform:uppercase;">Gold - Senior Kata</span>
+              </div>
+            </div>
+
+            <!-- Partners block -->
+            <div style="margin-top:40px; border-top:1px solid var(--color-glass-border); padding-top:24px;">
+              <h4 style="font-size:12px; color:var(--color-text-dim); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;">Sponsors & Partners</h4>
+              <div style="display:flex; gap:30px; align-items:center; opacity:0.6; flex-wrap:wrap;">
+                <a href="sponsors.html" style="font-weight:700; font-family:var(--font-title); font-size:18px;">Sports Authority of Assam</a>
+                <a href="sponsors.html" style="font-weight:700; font-family:var(--font-title); font-size:18px; color:var(--color-primary);">Assam Olympic Board</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NEWSLETTER SIGNUP -->
+    <section style="padding: 60px 0; background: var(--color-bg-darker); border-top:1px solid var(--color-glass-border);">
+      <div class="container text-center" style="max-width:600px; display:flex; flex-direction:column; gap:16px;">
+        <h2 style="font-size:28px;">Subscribe to circular alerts</h2>
+        <p style="font-size:14px; color:var(--color-text-muted);">Stay informed with official circulars, syllabus updates, exam results, and tournament declarations sent to your inbox.</p>
+        <form style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+          <input type="email" placeholder="Your Email Address" class="form-control" style="flex-grow:1;" required>
+          <button type="submit" class="btn btn-primary" style="white-space:nowrap;">Sign Up</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Injected Footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>
